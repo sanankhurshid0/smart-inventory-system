@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Sales History — StockMate{% endblock %}
+{% block page_title %}Sales History{% endblock %}
+{% block topbar_action %}
+  <a href="{{ url_for('new_sale') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-lg"></i> Record Sale
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="card fade-up" style="padding:0;overflow:hidden;">
+  {% if sales %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="padding-left:20px;">#</th>
+          <th>Product</th>
+          <th style="text-align:right;">Qty</th>
+          <th style="text-align:right;">Unit Price</th>
+          <th style="text-align:right;">Total</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in sales %}
+        <tr>
+          <td style="padding-left:20px;font-family:'DM Mono',monospace;
+                     font-size:12px;color:var(--ink-3);">#{{ s.id }}</td>
+          <td style="font-weight:500;">{{ s.product_name }}</td>
+          <td style="text-align:right;">{{ s.qty_sold }}</td>
+          <td style="text-align:right;font-family:'DM Mono',monospace;font-size:13px;">
+            Rs. {{ "{:,.2f}".format(s.unit_price) }}
+          </td>
+          <td style="text-align:right;font-family:'DM Mono',monospace;
+                     font-size:13px;font-weight:500;color:var(--green);">
+            Rs. {{ "{:,.2f}".format(s.total_price) }}
+          </td>
+          <td style="color:var(--ink-3);font-size:12px;">{{ s.sale_date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="empty">
+      <i class="bi bi-receipt"></i>
+      <p>No sales recorded yet</p>
+      <a href="{{ url_for('new_sale') }}" class="btn btn-primary btn-sm">
+        Record your first sale
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+{% if sales %}
+  <div style="display:flex;justify-content:space-between;
+              align-items:center;margin-top:10px;padding:0 4px;">
+    <span style="font-size:12px;color:var(--ink-3);">
+      {{ sales|length }} transaction{{ 's' if sales|length != 1 }}
+    </span>
+    <span style="font-size:12px;font-weight:600;color:var(--green);">
+      Total: Rs. {{ "{:,.2f}".format(sales|sum(attribute='total_price')) }}
+    </span>
+  </div>
+{% endif %}
+{% endblock %}

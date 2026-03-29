@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign in — StockMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1a1a18; --ink-2: #5a5954; --ink-3: #9a9790;
+      --border: #e8e6e0; --border-md: #d4d0c8;
+      --surface: #fff; --bg: #f7f7f5;
+      --accent: #2563eb; --accent-bg: #eff4ff;
+      --red: #dc2626; --red-bg: #fef2f2;
+      --green: #16a34a; --green-bg: #f0fdf4;
+      --amber: #d97706; --amber-bg: #fffbeb;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .login-wrap { width: 100%; max-width: 400px; padding: 24px; }
+
+    .brand { text-align: center; margin-bottom: 32px; }
+    .brand-icon {
+      width: 52px; height: 52px; background: #1a1a18;
+      border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; font-size: 24px; margin: 0 auto 14px;
+    }
+    .brand h1 { font-size: 22px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; }
+    .brand p  { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px;
+    }
+
+    .flash {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 12px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; margin-bottom: 18px;
+    }
+    .flash-danger  { background: var(--red-bg);   color: var(--red);   border: 1px solid #fecaca; }
+    .flash-success { background: var(--green-bg); color: var(--green); border: 1px solid #bbf7d0; }
+    .flash-warning { background: var(--amber-bg); color: var(--amber); border: 1px solid #fde68a; }
+    .flash-info    { background: var(--accent-bg);color: var(--accent);border: 1px solid #bfdbfe; }
+
+    .form-group  { margin-bottom: 14px; }
+    .form-label  {
+      display: block; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .05em;
+      color: var(--ink-2); margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%; padding: 9px 12px;
+      border: 1px solid var(--border-md); border-radius: 7px;
+      font-family: inherit; font-size: 14px; color: var(--ink);
+      background: var(--surface); outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    }
+    .btn-submit {
+      width: 100%; padding: 10px;
+      background: var(--ink); color: #fff;
+      border: none; border-radius: 8px;
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      cursor: pointer; margin-top: 20px;
+      transition: background .15s;
+    }
+    .btn-submit:hover { background: #2d2d2b; }
+
+    .hint {
+      text-align: center; margin-top: 18px;
+      font-size: 12px; color: var(--ink-3);
+    }
+    .hint code {
+      background: var(--bg); padding: 1px 6px; border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(10px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .login-wrap { animation: fadeUp .3s ease; }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="brand">
+      <div class="brand-icon">📦</div>
+      <h1>StockMate</h1>
+      <p>Inventory & Sales Management</p>
+    </div>
+
+    <div class="card">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" autocomplete="off">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" name="username" class="form-control"
+                 placeholder="Enter username" autofocus required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" name="password" class="form-control"
+                 placeholder="Enter password" required/>
+        </div>
+        <button type="submit" class="btn-submit">Sign in →</button>
+      </form>
+    </div>
+
+    <p class="hint">Default credentials: <code>admin</code> / <code>admin123</code></p>
+  </div>
+</body>
+</html>

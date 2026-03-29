@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — StockMate{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block topbar_action %}
+  <a href="{{ url_for('new_sale') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-lg"></i> Record Sale
+  </a>
+{% endblock %}
+
+{% block content %}
+<!-- Stat cards -->
+<div class="stat-grid fade-up">
+  <div class="stat-card">
+    <div class="s-icon" style="background:#eff4ff;color:#2563eb;">
+      <i class="bi bi-box-seam"></i>
+    </div>
+    <div class="s-label">Total Products</div>
+    <div class="s-value">{{ total_products }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-icon" style="background:#f0fdf4;color:#16a34a;">
+      <i class="bi bi-layers"></i>
+    </div>
+    <div class="s-label">Stock Units</div>
+    <div class="s-value">{{ total_stock }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-icon" style="background:#fffbeb;color:#d97706;">
+      <i class="bi bi-receipt"></i>
+    </div>
+    <div class="s-label">Total Sales</div>
+    <div class="s-value">{{ total_sales }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="s-icon" style="background:#fdf4ff;color:#9333ea;">
+      <i class="bi bi-currency-rupee"></i>
+    </div>
+    <div class="s-label">Total Revenue</div>
+    <div class="s-value" style="font-size:18px;">
+      Rs. {{ "{:,.0f}".format(total_revenue) }}
+    </div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px;">
+
+  <!-- Low Stock -->
+  <div class="card fade-up-2">
+    <div class="section-hd">
+      <h2><i class="bi bi-exclamation-triangle" style="color:#d97706;"></i> Low Stock</h2>
+      {% if low_stock %}
+        <span class="badge badge-amber">{{ low_stock|length }}</span>
+      {% endif %}
+    </div>
+    {% if low_stock %}
+      {% for p in low_stock %}
+        <div style="display:flex;justify-content:space-between;align-items:center;
+                    padding:8px 0;border-bottom:1px solid var(--border);">
+          <a href="{{ url_for('product_detail', product_id=p.id) }}"
+             style="font-size:13px;color:var(--ink);text-decoration:none;font-weight:500;">
+            {{ p.name }}
+          </a>
+          <span class="badge badge-amber">{{ p.quantity }} left</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty" style="padding:24px 0;">
+        <i class="bi bi-check-circle" style="color:#16a34a;font-size:24px;"></i>
+        <p>All products well stocked</p>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Today's Sales -->
+  <div class="card fade-up-3">
+    <div class="section-hd">
+      <h2><i class="bi bi-calendar-day"></i> Today's Sales</h2>
+    </div>
+    {% if summary and summary.transactions %}
+      <div style="font-size:13px;">
+        {% for label, val in [("Transactions", summary.transactions),
+                               ("Items sold", summary.total_items_sold)] %}
+          <div style="display:flex;justify-content:space-between;
+                      padding:8px 0;border-bottom:1px solid var(--border);">
+            <span style="color:var(--ink-2);">{{ label }}</span>
+            <strong>{{ val }}</strong>
+          </div>
+        {% endfor %}
+        <div style="display:flex;justify-content:space-between;padding:10px 0 0;">
+          <span style="color:var(--ink-2);">Revenue</span>
+          <strong style="color:var(--green);">
+            Rs. {{ "{:,.2f}".format(summary.total_revenue) }}
+          </strong>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty" style="padding:24px 0;">
+        <i class="bi bi-moon" style="font-size:24px;"></i>
+        <p>No sales recorded today</p>
+      </div>
+    {% endif %}
+    <a href="{{ url_for('sales_summary') }}"
+       style="display:block;margin-top:14px;font-size:12px;color:var(--accent);">
+      View full summary →
+    </a>
+  </div>
+
+  <!-- Top Sellers -->
+  <div class="card fade-up-4">
+    <div class="section-hd">
+      <h2><i class="bi bi-trophy"></i> Top Sellers</h2>
+    </div>
+    {% if top_products %}
+      {% for name, data in top_products %}
+        <div style="display:flex;justify-content:space-between;align-items:center;
+                    padding:8px 0;border-bottom:1px solid var(--border);">
+          <div>
+            <div style="font-size:13px;font-weight:500;">{{ name }}</div>
+            <div style="font-size:11px;color:var(--ink-3);">{{ data.qty }} units</div>
+          </div>
+          <span style="font-size:13px;color:var(--ink-2);">
+            Rs. {{ "{:,.0f}".format(data.revenue) }}
+          </span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty" style="padding:24px 0;">
+        <i class="bi bi-bar-chart" style="font-size:24px;"></i>
+        <p>No sales data yet</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
